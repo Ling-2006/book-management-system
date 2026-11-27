@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>图书管理系统</title>
+</head>
+<body>
+<h3>图书列表</h3>
+
+<!-- 新增表单 -->
+<form action="/add" method="post">
+    书名：<input name="bookName"><br>
+    作者：<input name="author"><br>
+    价格：<input name="price"><br>
+    库存：<input name="stock"><br>
+    <button type="submit">新增</button>
+</form>
+
+<br>
+
+<!-- 数据表格 -->
+<table border="1" cellspacing="0" cellpadding="5">
+    <tr>
+        <th>id</th>
+        <th>书名</th>
+        <th>作者</th>
+        <th>价格</th>
+        <th>库存</th>
+        <th>操作</th>
+    </tr>
+    <!-- 遍历后端传过来的 bookList -->
+    <tr th:each="item : ${bookList}">
+        <td th:text="${item.id}"></td>
+        <td th:text="${item.bookName}"></td>
+        <td th:text="${item.author}"></td>
+        <td th:text="${item.price}"></td>
+        <td th:text="${item.stock}"></td>
+        <td>
+            <a th:href="@{/delete/{id}(id=${item.id})}">删除</a >
+        </td>
+    </tr>
+</table>
+</body>
+</html>
